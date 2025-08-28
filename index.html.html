@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orich Photography - Luxury Cinematic Photography</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-gold: #DAA520;
+            --color-gold-dark: #B8860B;
+            --color-charcoal: #36454F;
+            --color-cream: #F5F5DC;
+            --color-white: #ffffff;
+            --color-black: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 14px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--color-charcoal);
+            background-color: var(--color-white);
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* Hero Section Styles */
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .hero-oval {
+            background: linear-gradient(135deg, rgba(218, 165, 32, 0.9) 0%, rgba(184, 134, 11, 0.9) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 2rem 3rem;
+            border: 1px solid rgba(218, 165, 32, 0.3);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            margin-bottom: 2rem;
+        }
+
+        .hero-title {
+            color: var(--color-white);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--color-white);
+            color: var(--color-charcoal);
+            padding: 0.75rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta-button:hover {
+            background: var(--color-cream);
+            transform: scale(1.05);
+        }
+
+        .brand-name {
+            color: var(--color-gold);
+            font-size: 4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .brand-tagline {
+            color: var(--color-cream);
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+            font-weight: 300;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .social-icon {
+            color: var(--color-gold);
+            font-size: 1.75rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            color: var(--color-white);
+            transform: scale(1.1);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator-inner {
+            width: 1.5rem;
+            height: 2.5rem;
+            border: 2px solid var(--color-gold);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 0.5rem;
+        }
+
+        .scroll-dot {
+            width: 0.25rem;
+            height: 0.75rem;
+            background: var(--color-gold);
+            border-radius: 2px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-underline {
+            width: 5rem;
+            height: 0.25rem;
+            background: var(--color-gold);
+            margin: 0 auto 1.5rem;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            max-width: 48rem;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--color-cream);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+ /* About Section */
+        .about {
+            background: var(--color-cream);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image {
+            /* Updated to make the container a perfect circle */
+            border-radius: 100%;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            position: relative;
+            /* Added to make the container a square */
+            aspect-ratio: 1/1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: auto;
+        }
+
+        .about-content h2 {
+            color: var(--color-charcoal);
+            margin-bottom: 2rem;
+        }
+
+        .about-text {
+            color: var(--color-charcoal);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            color: var(--color-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--color-charcoal);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+/* Services Section */
+.services {
+    background: var(--color-charcoal);
+    padding: 4rem 2rem;
+}
+
+.services .section-title {
+    color: var(--color-gold);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.services .section-description {
+    color: var(--color-cream);
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    text-align: center;
+    font-size: 1.15rem;
+    line-height: 1.6;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.2rem; /* tighter spacing */
+    align-items: center;
+    justify-items: center;
+}
+
+.service-item {
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.service-item:hover {
+    transform: scale(1.07);
+}
+
+.service-image {
+    width: 22rem;   /* bigger */
+    height: 22rem;  /* keep perfect circle */
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 6px solid rgba(218, 165, 32, 0.35);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.service-item:hover .service-image {
+    border-color: var(--color-gold);
+    box-shadow: 0 35px 60px rgba(0, 0, 0, 0.4);
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.service-item:hover .service-image img {
+    transform: scale(1.15);
+}
+
+.service-name {
+    color: var(--color-cream);
+    font-size: 1.4rem; /* bigger text */
+    font-weight: 600;
+    transition: color 0.3s ease;
+    margin-top: 0.5rem;
+}
+
+.service-item:hover .service-name {
+    color: var(--color-gold);
+}
+
+/* CTA & Button Section */
+.services-cta {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.services-cta p {
+    color: var(--color-cream);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--color-gold);
+    color: var(--color-charcoal);
+    padding: 0.75rem 2rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.btn:hover {
+    background: var(--color-gold-dark);
+    transform: scale(1.05);
+}
+
+.btn-white {
+    background: var(--color-gold);
+    color: var(--color-white);
+}
+
+.btn-white:hover {
+    background: var(--color-gold-dark);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .service-image {
+        width: 18rem;
+        height: 18rem;
+    }
+    .service-name {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .services-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+    .service-image {
+        width: 15rem;
+        height: 15rem;
+    }
+    .service-name {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    .service-image {
+        width: 13rem;
+        height: 13rem;
+    }
+    .service-name {
+        font-size: 1.1rem;
+    }
+}
+
+        /* Featured Work Section */
+        .featured-work {
+            background: var(--color-cream);
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-item {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .project-item:hover {
+            transform: scale(1.02);
+        }
+
+        .project-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+            aspect-ratio: 3/4;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-item:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 1rem;
+        }
+
+        .project-item:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-overlay p {
+            color: var(--color-white);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .project-details {
+            background: var(--color-white);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .project-item:hover .project-details {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-name {
+            color: var(--color-charcoal);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .project-item:hover .project-name {
+            color: var(--color-gold);
+        }
+
+        .project-company,
+        .project-position {
+            color: rgba(54, 69, 79, 0.7);
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .project-country {
+            color: var(--color-gold);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .featured-cta {
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .featured-cta p {
+            color: var(--color-charcoal);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: var(--color-charcoal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .gallery-bg-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            height: 100%;
+        }
+
+        .gallery-bg-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 64rem;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .gallery .section-title {
+            color: var(--color-gold);
+        }
+
+        .gallery .section-description {
+            color: var(--color-cream);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .gallery-description-2 {
+            color: rgba(245, 245, 220, 0.8);
+            font-size: 1rem;
+            margin-bottom: 3rem;
+            max-width: 32rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .gallery-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-stat {
+            text-align: center;
+        }
+
+        .gallery-stat-number {
+            font-size: 2.5rem;
+            color: var(--color-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-stat-label {
+            color: var(--color-cream);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .gallery-btn {
+            background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
+            color: var(--color-white);
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            box-shadow: 0 25px 50px rgba(218, 165, 32, 0.25);
+        }
+
+        .gallery-btn:hover {
+            background: linear-gradient(135deg, var(--color-gold-dark) 0%, var(--color-gold) 100%);
+        }
+
+        .gallery-note {
+            color: rgba(245, 245, 220, 0.6);
+            font-size: 0.875rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .brand-name {
+                font-size: 2.5rem;
+            }
+
+            .hero-title {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery-stats {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand-name {
+                font-size: 2rem;
+            }
+
+            .hero-oval {
+                padding: 1.5rem 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--color-cream);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-gold);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-gold-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="https://images.unsplash.com/photo-1545951068-c54894657ae8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaW5lbWF0aWMlMjBjYW1lcmElMjBsZW5zJTIwcGhvdG9ncmFwaHklMjBzdHVkaW98ZW58MXx8fHwxNzU2MzYyNDIyfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Cinematic photography studio" class="hero-bg">
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <div class="hero-oval">
+                <h1 class="hero-title font-serif">
+                    Book a session with us:
+                </h1>
+                <a href="https://wa.link/rjzt5f" target="_blank" class="cta-button">
+                    Contact via WhatsApp
+                </a>
+            </div>
+
+            <div>
+                <h2 class="brand-name font-serif">
+                    Orich Photography
+                </h2>
+                <p class="brand-tagline">
+                    Capturing life's most precious moments with cinematic elegance
+                </p>
+            </div>
+
+            <div class="social-icons">
+                <a href="#facebook" class="social-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="#twitter" class="social-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                </a>
+                <a href="hhttps://www.instagram.com/ayanlekephotography/" class="social-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="#youtube" class="social-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+                <a href="#tiktok" class="social-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M19.321 5.562a5.124 5.124 0 0 1-.443-.258 6.228 6.228 0 0 1-1.137-.966c-.849-.933-1.321-2.033-1.442-3.338h-3.021v14.556c0 .3-.03.598-.088.889a3.22 3.22 0 0 1-3.134 2.555 3.22 3.22 0 0 1-3.221-3.221 3.22 3.22 0 0 1 3.221-3.221c.336 0 .659.052.963.148V9.685a6.262 6.262 0 0 0-.963-.075 6.242 6.242 0 0 0-6.242 6.242 6.242 6.242 0 0 0 6.242 6.242 6.242 6.242 0 0 0 6.242-6.242V8.9a9.29 9.29 0 0 0 2.021 1.133V6.696c-.68-.122-1.307-.425-1.819-.865a5.14 5.14 0 0 1-.42-.269z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="scroll-indicator-inner">
+                <div class="scroll-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="about.jpeg" alt="Professional photographer in studio">
+                </div>
+
+                <div class="about-content">
+                    <h2 class="section-title font-serif">Abour Orich</h2>
+                    <div class="section-underline"></div>
+                    
+                    <p class="about-text">
+                        At Orich Photography, we believe that every moment tells a story worth preserving. 
+                        With over a decade of experience in capturing life's most precious moments, we 
+                        specialize in creating timeless, cinematic imagery that transcends ordinary photography.
+                    </p>
+                    
+                    <p class="about-text">
+                        Our approach combines artistic vision with technical excellence, ensuring that 
+                        each photograph not only documents a moment but elevates it to an art form. 
+                        From intimate portraits to grand celebrations, we craft visual narratives that 
+                        speak to the heart and stand the test of time.
+                    </p>
+
+                    <p class="about-text">
+                        Founded on the principles of authenticity, creativity, and uncompromising quality, 
+                        Orich Photography has become synonymous with luxury and excellence in the industry. 
+                        We don't just take pictures—we create heirlooms.
+                    </p>
+
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number font-serif">500+</div>
+                            <div class="stat-label">Happy Clients</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number font-serif">1000+</div>
+                            <div class="stat-label">Events Captured</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number font-serif">10+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title font-serif">Our Services</h2>
+                <div class="section-underline"></div>
+                <p class="section-description">
+                    From intimate moments to grand celebrations, we offer a comprehensive range of 
+                    photography services tailored to capture your unique story with cinematic elegance.
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="service-image">
+                        <img src="wedding.jpeg" alt="Wedding Photography">
+                    </div>
+                    <h3 class="service-name font-serif">Wedding Photography</h3>
+                </div>
+
+                <div class="service-item">
+                    <div class="service-image">
+                        <img src="nysc.jpeg"Portrait Sessions">
+                    </div>
+                    <h3 class="service-name font-serif">Portrait Sessions</h3>
+                </div>
+
+                <div class="service-item">
+                    <div class="service-image">
+                        <img src="event 23.jpeg" alt="Event Coverage">
+                    </div>
+                    <h3 class="service-name font-serif">Event Coverage</h3>
+                </div>
+
+                <div class="service-item">
+                    <div class="service-image">
+                        <img src="commercial.jpeg" alt="Commercial Projects">
+                    </div>
+                    <h3 class="service-name font-serif">Commercial Projects</h3>
+                </div>
+
+                <div class="service-item">
+                    <div class="service-image">
+                        <img src="small girl.jpeg" alt="Product Photography">
+                    </div>
+                    <h3 class="service-name font-serif">Product Photography</h3>
+                </div>
+
+                <div class="service-item">
+                    <div class="service-image">
+                        <img src="man.jpeg" alt="Fashion Editorials">
+                    </div>
+                    <h3 class="service-name font-serif">Fashion Editorials</h3>
+                </div>
+            </div>
+
+            <div class="services-cta">
+                <p>Ready to discuss your photography needs?</p>
+                <a href="https://wa.link/rjzt5f" target="_blank" class="btn">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Work Section -->
+    <section class="section featured-work">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title font-serif">Our Featured Work</h2>
+                <div class="section-underline"></div>
+                <p class="section-description">
+                    Explore our portfolio of exceptional photography work, showcasing the diverse range 
+                    of clients and projects that have trusted us to capture their most important moments.
+                </p>
+            </div>
+
+            <div class="featured-grid">
+                <div class="project-item">
+                    <div class="project-image">
+                        <img src="ooni of ife.jpeg" alt="Project for Sarah Johnson">
+                        <div class="project-overlay">
+                            <p>View Project</p>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-name">Ooni Of Ife</h3>
+                        <p class="project-company">Oba Babatunde Adeyeye Enitan Ogunwusi, Ojaja II.</p>
+                        <p class="project-position">Honorary Doctor</p>
+                        <p class="project-country">Nigerian</p>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-image">
+                        <img src="artist.jpeg" alt="Project for Emma & Michael">
+                        <div class="project-overlay">
+                            <p>View Project</p>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-name">Drastic Vieto</h3>
+                        <p class="project-position">Artist</p>
+                        <p class="project-country">African</p>
+                    </div>
+                </div>
+
+                                <div class="project-item">
+                    <div class="project-image">
+                        <img src="wed3.jpeg" alt="Project for Emma & Michael">
+                        <div class="project-overlay">
+                            <p>View Project</p>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-name">Prince Harry</h3>
+                        <p class="project-position">Artist</p>
+                        <p class="project-country">African</p>
+                    </div>
+                </div>
+
+
+                <div class="project-item">
+                    <div class="project-image">
+                        <img src="tetemdel.jpeg"Project for David Chen">
+                        <div class="project-overlay">
+                            <p>View Project</p>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-name">David Chen</h3>
+                        <p class="project-company">Global Finance Corp</p>
+                        <p class="project-position">Managing Director</p>
+                        <p class="project-country">Singapore</p>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-image">
+                        <img src="girl.jpeg" alt="Project for The Rodriguez Family">
+                        <div class="project-overlay">
+                            <p>View Project</p>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-name">Model</h3>
+                        <p class="project-position">Family Portrait</p>
+                        <p class="project-country">Spain</p>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-image">
+                        <img src="guy.jpeg" alt="Project for Isabella Martinez">
+                        <div class="project-overlay">
+                            <p>View Project</p>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-name">Isabella Martinez</h3>
+                        <p class="project-company">Vogue Magazine</p>
+                        <p class="project-position">Fashion Editorial</p>
+                        <p class="project-country">Italy</p>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-image">
+                        <img src="model.jpeg" alt="Project for Alexandra Smith">
+                        <div class="project-overlay">
+                            <p>View Project</p>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-name">Alexandra Smith</h3>
+                        <p class="project-company">Luxury Lifestyle Brand</p>
+                        <p class="project-position">Brand Ambassador</p>
+                        <p class="project-country">United Kingdom</p>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-image">
+                        <img src="big wed.jpeg" alt="Project for Marcus Thompson">
+                        <div class="project-overlay">
+                            <p>View Project</p>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-name">Marcus Thompson</h3>
+                        <p class="project-company">Artisan Coffee Co.</p>
+                        <p class="project-position">Founder</p>
+                        <p class="project-country">Canada</p>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-image">
+                        <img src="bigdress.jpeg" alt="Project for Luna Williams">
+                        <div class="project-overlay">
+                            <p>View Project</p>
+                        </div>
+                    </div>
+                    <div class="project-details">
+                        <h3 class="project-name">Luna Williams</h3>
+                        <p class="project-company">Independent Artist</p>
+                        <p class="project-position">Musician</p>
+                        <p class="project-country">Australia</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="featured-cta">
+                <p>Interested in working with us? Let's create something beautiful together.</p>
+                <a href="https://wa.link/rjzt5f" class="btn btn-white">Start Your Project</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section gallery">
+        <div class="gallery-bg">
+            <div class="gallery-bg-grid">
+                <div class="gallery-bg-item">
+                    <img src="https://images.unsplash.com/photo-1643804160047-6d7ebdaea372?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcmVtaXVtJTIwcGhvdG9ncmFwaHklMjBwb3J0Zm9saW98ZW58MXx8fHwxNzU2MzYyNDI0fDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Portfolio background">
+                </div>
+                <div class="gallery-bg-item">
+                    <img src="https://images.unsplash.com/photo-1594171549465-a28ba0220a1b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMHBob3RvZ3JhcGh5fGVufDF8fHx8MTc1NjM0MzI5NXww&ixlib=rb-4.1.0&q=80&w=1080" alt="Portfolio background">
+                </div>
+                <div class="gallery-bg-item">
+                    <img src="https://images.unsplash.com/photo-1719786625035-71f46082e385?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjB3ZWRkaW5nJTIwcGhvdG9ncmFwaHl8ZW58MXx8fHwxNzU2MjkyMzMwfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Portfolio background">
+                </div>
+                <div class="gallery-bg-item">
+                    <img src="https://images.unsplash.com/photo-1644577524520-fcbf04ff3b48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhcnRpc3RpYyUyMGZhc2hpb24lMjBtb2RlbHxlbnwxfHx8fDE3NTYzNjI0MzB8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Portfolio background">
+                </div>
+                <div class="gallery-bg-item">
+                    <img src="https://images.unsplash.com/photo-1649866085500-a09498d31fe3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlbGVnYW50JTIwcG9ydHJhaXQlMjBwaG90b2dyYXBoeXxlbnwxfHx8fDE3NTYzNjI0MjN8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Portfolio background">
+                </div>
+                <div class="gallery-bg-item">
+                    <img src="https://images.unsplash.com/photo-1664076458686-3449062080ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmYXNoaW9uJTIwcGhvdG9ncmFwaHklMjBlZGl0b3JpYWx8ZW58MXx8fHwxNzU2Mjg5OTIwfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Portfolio background">
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-content">
+            <h2 class="section-title font-serif">Gallery</h2>
+            <div class="section-underline"></div>
+            
+            <p class="section-description">
+                Immerse yourself in our complete collection of photography work. From intimate 
+                portraits to grand celebrations, explore the full breadth of our artistic vision 
+                and technical excellence.
+            </p>
+
+            <p class="gallery-description-2">
+                Our gallery showcases hundreds of carefully curated images that represent our 
+                commitment to capturing life's most beautiful moments with cinematic elegance 
+                and timeless artistry.
+            </p>
+
+            <div class="gallery-stats">
+                <div class="gallery-stat">
+                    <div class="gallery-stat-number font-serif">2500+</div>
+                    <div class="gallery-stat-label">Portfolio Images</div>
+                </div>
+                <div class="gallery-stat">
+                    <div class="gallery-stat-number font-serif">50+</div>
+                    <div class="gallery-stat-label">Categories</div>
+                </div>
+                <div class="gallery-stat">
+                    <div class="gallery-stat-number font-serif">25+</div>
+                    <div class="gallery-stat-label">Countries</div>
+                </div>
+            </div>
+
+            <a href="/gallery" class="btn gallery-btn">
+                View Our Gallery
+            </a>
+
+            <p class="gallery-note">
+                Discover the stories behind every image
+            </p>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll-based animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for animation
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Add hover effects for interactive elements
+        document.querySelectorAll('.service-item, .project-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // Animate stats numbers on scroll
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value + (element.textContent.includes('+') ? '+' : '');
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statsElements = entry.target.querySelectorAll('.stat-number, .gallery-stat-number');
+                    statsElements.forEach(stat => {
+                        const text = stat.textContent;
+                        const number = parseInt(text.replace(/\D/g, ''));
+                        stat.textContent = '0' + (text.includes('+') ? '+' : '');
+                        animateValue(stat, 0, number, 2000);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stats, .gallery-stats').forEach(statsSection => {
+            statsObserver.observe(statsSection);
+        });
+    </script>
+</body>
+</html>
